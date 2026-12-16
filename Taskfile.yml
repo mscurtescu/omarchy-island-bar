@@ -13,7 +13,7 @@ tasks:
       - mise exec -- lefthook install
 
   lint:js:
-    desc: Run BarModel.js node tests
+    desc: Run portable node tests
     deps: [test]
 
   lint:
@@ -21,10 +21,11 @@ tasks:
     deps: [lint:js]
 
   test:
-    desc: Run BarModel.js node tests
+    desc: Run portable node tests
     run: once
     cmds:
       - node tests/bar-model.test.js
+      - node tests/plugin.test.js
 
   validate:
     desc: Validate the plugin manifest

@@ -59,10 +59,10 @@ Issues in Beads are:
 
 Try Beads in your own projects:
 
-```bash
-# Install Beads
-curl -sSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash
+See the [Beads installation docs](https://github.com/steveyegge/beads#installation)
+to install `bd`, then:
 
+```bash
 # Initialize in your repo
 bd init
 

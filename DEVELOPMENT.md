@@ -38,14 +38,16 @@ properties. See `UPSTREAM.txt` for the Omarchy package this copy started from.
 ## Checks
 
 ```bash
-omarchy plugin validate .
-node tests/bar-model.test.js
+./tests/run
 ```
 
-`omarchy plugin validate` checks the manifest schema. The node tests cover
-`BarModel.js` (layout helpers). They do not exercise `Bar.qml` or the islands.
+`tests/run` runs the portable node tests and `omarchy plugin validate .` when
+Omarchy is installed.
 
-Or: `task lint` and `task validate` (lint already runs the node tests).
+Alternatively use `task lint` and `task validate`. `task lint` runs both
+`tests/bar-model.test.js` (layout helpers) and `tests/plugin.test.js`
+(manifest/publish surface); `task validate` runs `omarchy plugin validate`.
+These checks do not exercise `Bar.qml` or the islands in a live shell.
 
 ## Pre-commit
 
@@ -96,6 +98,35 @@ Record user-facing changes under `## [Unreleased]` in `CHANGELOG.md`.
 
 ## Plugin tooling
 
-Evaluating [tcballard/build-omarchy-plugins](https://github.com/tcballard/build-omarchy-plugins)
-(agent skills for Quattro plugin scaffold, QML patterns, testing, release,
-and marketplace publishing) for this repo's conventions.
+Adopted [tcballard/build-omarchy-plugins](https://github.com/tcballard/build-omarchy-plugins)
+pinned at `v0.11.0` (`edc72aa`) for portable validation and release preflight.
+Keep the toolkit checkout and agent skills outside the plugin repository —
+Omarchy installs the whole repository.
+
+```bash
+git clone --branch v0.11.0 --depth 1 \
+  https://github.com/tcballard/build-omarchy-plugins.git /tmp/opencode/build-omarchy-plugins
+TOOLKIT=/tmp/opencode/build-omarchy-plugins
+
+python3 "$TOOLKIT/skills/omarchy-plugin-test/scripts/validate_plugin.py" \
+  --strict --publish --security .
+python3 "$TOOLKIT/skills/omarchy-plugin-release/scripts/release_preflight.py" .
+```
+
+Scope notes:
+
+- `validate_plugin.py` scans the whole checkout, including development docs and
+  agent files. It reports advisory `agent-control-payload`,
+  `agent-configuration-payload`, `qml-process`, and `qml-collected-input`
+  capabilities for this repo; these are documented warnings, not findings.
+- `Bar.qml` has one upstream `qml-shell-command` warning (the bar-off toggle
+  check) kept for parity with `omarchy.bar`.
+- Toolkit `v0.11.0` does not yet recognize `preview.gif`; the marketplace does.
+  `preview.png` satisfies the toolkit preview check and `preview.gif` is the
+  animated marketplace preview.
+- `release_preflight.py` requires a clean tree, executable `tests/run`, a
+  matching annotated tag (`--tag vX.Y.Z`), and a matching remote `HEAD`/tag.
+
+Live shell checks still matter for QML and layout changes: use `tests/run`,
+sync to the live plugin directory, restart the shell, and inspect
+`quickshell log -p /usr/share/omarchy/shell`.
