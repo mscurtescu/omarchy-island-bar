@@ -1,2 +1,2 @@
-omarchy 4.0.2-1
+omarchy 4.6.1-1
 bar files from /usr/share/omarchy/shell/plugins/bar

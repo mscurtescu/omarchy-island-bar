@@ -10,6 +10,12 @@ version string.
 
 ## [Unreleased]
 
+### Fixed
+
+- Rebased the bar engine on Omarchy 4.6.1 so Island Bar loads again after the
+  4.5 shell changes (`ScreenMoveRemap` removal, scoped plugin bar API, tray
+  section, and new background layout). Three-island overlay preserved.
+
 ## [1.1.0] - 2026-09-01
 
 ### Added

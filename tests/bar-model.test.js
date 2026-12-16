@@ -34,56 +34,19 @@ test("entrySettings copies everything but id", () => {
   assert.deepStrictEqual(BarModel.entrySettings("omarchy.clock"), {})
 })
 
-test("pinTrayToInner puts tray last on left/center", () => {
-  const entries = ["omarchy.tray", "a", "b"]
-  assert.deepStrictEqual(BarModel.pinTrayToInner(entries, "left"), ["a", "b", "omarchy.tray"])
-  assert.deepStrictEqual(BarModel.pinTrayToInner(entries, "center"), ["a", "b", "omarchy.tray"])
+test("layoutWidgets keeps widget keys across layout changes", () => {
+  const memo = {}
+  const first = BarModel.layoutWidgets({ left: [{ id: "a" }], right: [{ id: "b", x: 1 }] }, memo)
+  const second = BarModel.layoutWidgets({ left: [{ id: "a" }], center: [{ id: "c" }], right: [{ id: "b", x: 2 }] }, memo)
+  assert.deepStrictEqual(second.sections.left, first.sections.left)
+  assert.deepStrictEqual(second.sections.right, first.sections.right)
+  assert.strictEqual(second.sections.center.length, 1)
 })
 
-test("pinTrayToInner puts tray first on right", () => {
-  const entries = ["a", "omarchy.tray", "b"]
-  assert.deepStrictEqual(BarModel.pinTrayToInner(entries, "right"), ["omarchy.tray", "a", "b"])
-})
-
-test("entryIndex / entriesBefore / entriesAfter", () => {
-  const entries = ["a", "b", "c"]
-  assert.strictEqual(BarModel.entryIndex(entries, "b"), 1)
-  assert.strictEqual(BarModel.entryIndex(entries, "z"), -1)
-  assert.deepStrictEqual(BarModel.entriesBefore(entries, "c"), ["a", "b"])
-  assert.deepStrictEqual(BarModel.entriesAfter(entries, "a"), ["b", "c"])
-  assert.deepStrictEqual(BarModel.entriesBefore(entries, "a"), [])
-  assert.deepStrictEqual(BarModel.entriesAfter(entries, "z"), [])
-})
-
-test("inlineSettingsDelta detects settings-only change", () => {
-  const current = { left: [{ id: "w", show: true }], center: [], right: [] }
-  const next = { left: [{ id: "w", show: false }], center: [], right: [] }
-  const delta = BarModel.inlineSettingsDelta(current, next)
-  assert.ok(Array.isArray(delta))
-  assert.strictEqual(delta.length, 1)
-  assert.strictEqual(delta[0].region, "left")
-  assert.strictEqual(delta[0].index, 0)
-  assert.strictEqual(delta[0].entry.show, false)
-})
-
-test("inlineSettingsDelta rejects structural changes", () => {
-  const a = { left: ["x"], center: [], right: [] }
-  const b = { left: ["x", "y"], center: [], right: [] }
-  assert.strictEqual(BarModel.inlineSettingsDelta(a, b), null)
-
-  const c = { left: ["x"], center: [], right: [] }
-  const d = { left: ["y"], center: [], right: [] }
-  assert.strictEqual(BarModel.inlineSettingsDelta(c, d), null)
-})
-
-test("inlineSettingsDelta rejects custom modules and duplicate ids", () => {
-  const current = { left: [{ id: "w", exec: "ls" }], center: [], right: [] }
-  const next = { left: [{ id: "w", exec: "ls -l" }], center: [], right: [] }
-  assert.strictEqual(BarModel.inlineSettingsDelta(current, next), null)
-
-  const curDup = { left: ["w", "w"], center: [], right: [] }
-  const nextDup = { left: ["w", { id: "w" }], center: [], right: [] }
-  assert.strictEqual(BarModel.inlineSettingsDelta(curDup, nextDup), null)
+test("sectionRows includes spacer rows at drop places", () => {
+  const rows = BarModel.sectionRows(["k1", "k2"], [1], {})
+  assert.deepStrictEqual(rows.map(row => row.kind), ["widget", "spacer", "widget"])
+  assert.strictEqual(rows[1].place, 1)
 })
 
 test("pickPanelSlot prefers an opened copy, then the focused screen", () => {
