@@ -14,7 +14,14 @@ version string.
 
 - Local marketplace listing monitor (`task listing:check`) to catch missing
   listings, retired IDs, compatibility regressions, and failed upstream
-  checks before they become silent.
+  checks before they become silent, with weekly local desktop notifications.
+
+### Changed
+
+- Opened [marketplace feedback #18663](https://github.com/omacom/omarchy-plugin-marketplace/issues/18663)
+  requesting author notification before compatibility delisting and permanent
+  ID retirement, following the silent retirement of `mscurtescu.island-bar`
+  that led to the `1.3.0` plugin ID switch.
 
 ## [1.3.0] - 2026-12-16
 
