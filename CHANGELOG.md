@@ -16,8 +16,10 @@ version string.
 
 - Switched the plugin ID from the marketplace-retired `mscurtescu.island-bar`
   to `io.github.mscurtescu.island-bar` so Island Bar can be submitted as a
-  fresh marketplace listing. Updated install/remove instructions, development
-  and task paths, and added a test that the README matches the manifest ID.
+  fresh marketplace listing. Existing installs should follow the README
+  upgrade steps to remove the old ID, re-add the plugin, and select the new
+  bar ID. Updated install/remove instructions, development and task paths,
+  and added a test that the README matches the manifest ID.
 
 ## [1.2.1] - 2026-12-16
 

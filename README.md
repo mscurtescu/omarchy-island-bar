@@ -43,6 +43,21 @@ omarchy plugin add https://github.com/mscurtescu/omarchy-island-bar.git --enable
 
 Or **Setup → Plugins → Add Plugin**, paste the git URL, and enable when asked.
 
+## Upgrading from `mscurtescu.island-bar`
+
+The old plugin ID was retired by the marketplace, so the marketplace listing
+for `mscurtescu.island-bar` is no longer available. Existing installs must be
+re-added under the new ID:
+
+```bash
+omarchy plugin remove mscurtescu.island-bar
+omarchy plugin add https://github.com/mscurtescu/omarchy-island-bar.git --enable
+omarchy bar use io.github.mscurtescu.island-bar
+```
+
+Your bar layout in `~/.config/omarchy/shell.json` is preserved; only the
+active bar ID changes.
+
 ## Switch back
 
 ```bash
