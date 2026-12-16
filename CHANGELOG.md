@@ -10,6 +10,15 @@ version string.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Changed
+
+- Switched the plugin ID from the marketplace-retired `mscurtescu.island-bar`
+  to `io.github.mscurtescu.island-bar` so Island Bar can be submitted as a
+  fresh marketplace listing. Updated install/remove instructions, development
+  and task paths, and added a test that the README matches the manifest ID.
+
 ## [1.2.1] - 2026-12-16
 
 ### Changed
@@ -46,7 +55,8 @@ version string.
 - README install/remove, copy-install notes (Omarchy rejects plugin-folder
   symlinks), screenshot, and badges.
 
-[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.0.0...v1.1.0

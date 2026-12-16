@@ -18,7 +18,7 @@ This is the Quattro equivalent of the old Waybar pattern: transparent
 
 Inspired by [Pillbar](https://github.com/fillmefab4/Pillbar).
 
-Plugin id: `mscurtescu.island-bar`
+Plugin id: `io.github.mscurtescu.island-bar`
 
 ## Transparency
 
@@ -54,7 +54,7 @@ Or **Setup → Plugins → Enable Plugin** and choose **Bar**.
 ## Uninstall
 
 ```bash
-omarchy plugin remove mscurtescu.island-bar
+omarchy plugin remove io.github.mscurtescu.island-bar
 ```
 
 Or **Setup → Plugins → Remove Plugin** and choose **Island Bar**.

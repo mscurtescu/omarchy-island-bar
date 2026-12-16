@@ -8,9 +8,9 @@ symlinks inside plugin folders.
 
 ```bash
 rsync -a --delete --exclude '.git' --exclude '.gitignore' \
-  ./ ~/.config/omarchy/plugins/mscurtescu.island-bar/
-omarchy plugin validate ~/.config/omarchy/plugins/mscurtescu.island-bar
-omarchy bar use mscurtescu.island-bar
+  ./ ~/.config/omarchy/plugins/io.github.mscurtescu.island-bar/
+omarchy plugin validate ~/.config/omarchy/plugins/io.github.mscurtescu.island-bar
+omarchy bar use io.github.mscurtescu.island-bar
 omarchy restart shell
 ```
 

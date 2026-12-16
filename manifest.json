@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "mscurtescu.island-bar",
+  "id": "io.github.mscurtescu.island-bar",
   "name": "Island Bar",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "author": "Marius Scurtescu",
   "license": "MIT",
   "description": "Omarchy bar with three rounded islands (left, center, right) on a transparent strip. Widget layout is unchanged.",

@@ -38,9 +38,11 @@ test("manifest entry point is a regular QML file", () => {
 })
 
 test("publish surface has README, license, and root preview", () => {
+  const manifest = readManifest()
   const readme = fs.readFileSync(path.join(root, "README.md"), "utf8")
   assert.ok(readme.includes("omarchy plugin add"))
-  assert.ok(readme.includes("omarchy plugin remove"))
+  assert.ok(readme.includes("omarchy plugin remove " + manifest.id))
+  assert.ok(readme.includes("Plugin id: `" + manifest.id + "`"))
   assert.ok(fs.existsSync(path.join(root, "LICENSE")))
   const previews = ["preview.png", "preview.jpg", "preview.jpeg", "preview.webp", "preview.avif", "preview.gif"]
     .filter(name => fs.existsSync(path.join(root, name)))
