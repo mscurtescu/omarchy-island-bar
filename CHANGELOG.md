@@ -10,6 +10,14 @@ version string.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-16
+
+### Changed
+
+- Adopted `build-omarchy-plugins` v0.11.0 validation and release preflight,
+  added portable `tests/run` and plugin manifest/publish-surface checks, and
+  documented the workflow in `DEVELOPMENT.md`. No runtime bar changes.
+
 ## [1.2.0] - 2026-12-16
 
 ### Fixed
@@ -38,7 +46,8 @@ version string.
 - README install/remove, copy-install notes (Omarchy rejects plugin-folder
   symlinks), screenshot, and badges.
 
-[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mscurtescu/omarchy-island-bar/releases/tag/v1.0.0
