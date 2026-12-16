@@ -49,6 +49,58 @@ Alternatively use `task lint` and `task validate`. `task lint` runs both
 (manifest/publish surface); `task validate` runs `omarchy plugin validate`.
 These checks do not exercise `Bar.qml` or the islands in a live shell.
 
+## Marketplace listing monitor
+
+Check the marketplace catalog and registry for this plugin's current ID:
+
+```bash
+task listing:check
+```
+
+It fails if the listing is missing from the catalog or registry, if the ID is
+in `retiredPluginIds`, if `omarchyCompat.status` is not `ready`, if
+`omarchyCompat.issues` is non-empty, or if `upstreamCheckStatus` is `failed`.
+Run it before releases and periodically (a weekly systemd user timer runs it
+locally with `--notify`).
+
+To install the units from a fresh checkout:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/island-bar-listing-monitor.service <<'EOF'
+[Unit]
+Description=Check Island Bar marketplace listing status
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node %h/Projects/github.com/mscurtescu/omarchy-island-bar/tools/check-listing.js --notify
+EOF
+cat > ~/.config/systemd/user/island-bar-listing-monitor.timer <<'EOF'
+[Unit]
+Description=Weekly Island Bar marketplace listing check
+
+[Timer]
+OnCalendar=Mon *-*-* 09:00:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=island-bar-listing-monitor.service
+
+[Install]
+WantedBy=timers.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now island-bar-listing-monitor.timer
+```
+
+Check status and history:
+
+```bash
+systemctl --user status island-bar-listing-monitor.service
+systemctl --user list-timers island-bar-listing-monitor.timer
+journalctl --user -u island-bar-listing-monitor.service
+```
+
 ## Pre-commit
 
 [Lefthook](https://github.com/evilmartians/lefthook) runs those checks on

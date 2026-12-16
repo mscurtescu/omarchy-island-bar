@@ -10,6 +10,12 @@ version string.
 
 ## [Unreleased]
 
+### Added
+
+- Local marketplace listing monitor (`task listing:check`) to catch missing
+  listings, retired IDs, compatibility regressions, and failed upstream
+  checks before they become silent.
+
 ## [1.3.0] - 2026-12-16
 
 ### Changed

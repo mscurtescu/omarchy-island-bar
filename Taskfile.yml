@@ -26,11 +26,17 @@ tasks:
     cmds:
       - node tests/bar-model.test.js
       - node tests/plugin.test.js
+      - node tests/listing-monitor.test.js
 
   validate:
     desc: Validate the plugin manifest
     cmds:
       - omarchy plugin validate .
+
+  listing:check:
+    desc: Check marketplace listing and compatibility status
+    cmds:
+      - node tools/check-listing.js
 
   sync:
     desc: Copy this repo into the live Omarchy plugin directory

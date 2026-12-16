@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 
 node tests/bar-model.test.js
 node tests/plugin.test.js
+node tests/listing-monitor.test.js
 
 if command -v omarchy >/dev/null 2>&1; then
   omarchy plugin validate .
