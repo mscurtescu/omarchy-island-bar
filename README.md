@@ -30,6 +30,11 @@ Menu Bar → Transparency**, or `omarchy bar transparent toggle`.
 
 `omarchy bar transparent true` / `false` set the look directly.
 
+## Dependencies
+
+- Omarchy 4.5+ (Quattro); tested on Omarchy 4.6.1
+- No extra packages or services
+
 ## Install
 
 ```bash
