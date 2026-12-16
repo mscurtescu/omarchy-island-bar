@@ -10,6 +10,8 @@ version string.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Fixed
 
 - Rebased the bar engine on Omarchy 4.6.1 so Island Bar loads again after the
@@ -36,6 +38,7 @@ version string.
 - README install/remove, copy-install notes (Omarchy rejects plugin-folder
   symlinks), screenshot, and badges.
 
-[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mscurtescu/omarchy-island-bar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mscurtescu/omarchy-island-bar/releases/tag/v1.0.0
